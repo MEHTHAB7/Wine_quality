@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}View Records - VinoPredict{% endblock %}
+{% block content %}
+<div class="card card-large full-width">
+    <h2>Past Predictions</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% if records %}
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Predicted Quality</th>
+                    <th>Alcohol</th>
+                    <th>pH</th>
+                    <th>Features Details</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.id }}</td>
+                    <td>{{ record.created_at.strftime('%Y-%m-%d %H:%M') if record.created_at else 'N/A' }}</td>
+                    <td>
+                        <span class="quality-badge badge-{{ record.predicted_quality.split(' ')[0].lower()|replace('(', '') }}">
+                            {{ record.predicted_quality }}
+                        </span>
+                    </td>
+                    <td>{{ record.alcohol }}</td>
+                    <td>{{ record.pH }}</td>
+                    <td class="text-small-muted">
+                         FA: {{ record.fixed_acidity }}, VA: {{ record.volatile_acidity }}, CA: {{ record.citric_acid }}...
+                    </td>
+                    <td>
+                        <a href="{{ url_for('delete_record', record_id=record.id) }}" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>No predictions found in the database. <a href="{{ url_for('predict') }}">Make one now.</a></p>
+    {% endif %}
+</div>
+{% endblock %}

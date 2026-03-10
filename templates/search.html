@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Search Records - VinoPredict{% endblock %}
+{% block content %}
+<div class="card card-large full-width">
+    <h2>Search Predictions</h2>
+    
+    <form method="POST" action="{{ url_for('search_records') }}" class="search-container">
+        <div class="form-group no-margin flex-1">
+            <input type="text" name="search_query" class="form-control" placeholder="Search..." required>
+        </div>
+        <div class="form-group no-margin">
+            <select name="search_type" class="form-control auto-width" aria-label="Search criteria">
+                <option value="quality">By Quality Label (e.g., Low, Medium)</option>
+                <option value="id">By Record ID</option>
+            </select>
+        </div>
+        <button type="submit" class="btn">Search</button>
+    </form>
+
+    {% if request.method == 'POST' %}
+        <h3>Search Results</h3>
+        {% if records %}
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Predicted Quality</th>
+                        <th>Alcohol</th>
+                        <th>pH</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record.id }}</td>
+                        <td>
+                            <span class="quality-badge badge-{{ record.predicted_quality.split(' ')[0].lower()|replace('(', '') }}">
+                                {{ record.predicted_quality }}
+                            </span>
+                        </td>
+                        <td>{{ record.alcohol }}</td>
+                        <td>{{ record.pH }}</td>
+                        <td>{{ record.created_at.strftime('%Y-%m-%d %H:%M') if record.created_at else 'N/A' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p>No records found matching your query.</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

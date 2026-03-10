@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Prediction Result - VinoPredict{% endblock %}
+{% block content %}
+<div class="card card-large">
+    <h2>Prediction Result</h2>
+    
+    <div class="result-box">
+        <p>Based on the provided physicochemical properties, the predicted quality of the red wine is:</p>
+        
+        <!-- dynamic badge based on parsed result text -->
+        {% set badge_class = 'badge-' ~ quality_label.split(' ')[0].lower()|replace('(', '') %}
+        <h2><span class="quality-badge {{ badge_class }}"> {{ quality_label }}</span></h2>
+        
+    </div>
+
+    <h3>Input Features</h3>
+    <div class="table-responsive">
+        <table>
+            <tr>
+                <th>Fixed Acidity</th>
+                <th>Volatile Acidity</th>
+                <th>Citric Acid</th>
+                <th>Residual Sugar</th>
+            </tr>
+            <tr>
+                <td>{{ features[0] }}</td>
+                <td>{{ features[1] }}</td>
+                <td>{{ features[2] }}</td>
+                <td>{{ features[3] }}</td>
+            </tr>
+            <tr>
+                <th>Chlorides</th>
+                <th>Free SO2</th>
+                <th>Total SO2</th>
+                <th>Density</th>
+            </tr>
+            <tr>
+                <td>{{ features[4] }}</td>
+                <td>{{ features[5] }}</td>
+                <td>{{ features[6] }}</td>
+                <td>{{ features[7] }}</td>
+            </tr>
+            <tr>
+                <th>pH</th>
+                <th>Sulphates</th>
+                <th>Alcohol</th>
+                <th></th>
+            </tr>
+            <tr>
+                <td>{{ features[8] }}</td>
+                <td>{{ features[9] }}</td>
+                <td>{{ features[10] }}</td>
+                <td></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="mt-2 flex-gap">
+        <a href="{{ url_for('predict') }}" class="btn">Make Another Prediction</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

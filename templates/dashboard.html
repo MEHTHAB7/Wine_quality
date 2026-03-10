@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - VinoPredict{% endblock %}
+{% block content %}
+<div class="card card-large full-width">
+    <h2>Welcome to VinoPredict Dashboard</h2>
+    <p>Logged in as: <strong>{{ session.username }}</strong></p>
+    
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <h3>Total Predictions</h3>
+            <div class="value">{{ total_preds }}</div>
+        </div>
+        
+        <div class="stat-card">
+            <h3>Quality Distribution</h3>
+            <div class="dist-container">
+                {% if dist %}
+                    {% for d in dist %}
+                        <div class="dist-item">
+                            <span class="quality-badge badge-{{ d.predicted_quality.split(' ')[0].lower()|replace('(', '') }}">
+                                {{ d.predicted_quality }}
+                            </span>
+                            <strong>{{ d.count }}</strong>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="dist-no-data">No data yet.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <h3>Quick Actions</h3>
+            <a href="{{ url_for('predict') }}" class="btn btn-block mb-10">New Prediction</a>
+            <a href="{{ url_for('view_records') }}" class="btn btn-block btn-secondary">View Records</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

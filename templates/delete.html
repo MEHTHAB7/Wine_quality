@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Delete Record - VinoPredict{% endblock %}
+{% block content %}
+<div class="card text-center">
+    <h2 class="danger-text">Confirm Deletion</h2>
+    <p>Are you sure you want to delete prediction record #{{ record_id }}?</p>
+    <p>This action cannot be undone.</p>
+    
+    <form method="POST" action="{{ url_for('delete_record', record_id=record_id) }}" class="mt-2">
+        <div class="flex-gap">
+            <a href="{{ url_for('view_records') }}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-danger">Yes, Delete It</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
